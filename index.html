@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anubrata Bera // Portfolio</title>
+    
+    <!-- Google Fonts for Cyberpunk Theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #00ff9f;  /* Neon Green */
+            --secondary-color: #d600ff; /* Neon Purple */
+            --accent-color: #00b8ff;   /* Neon Blue */
+            --bg-color: #0a0a0a;       /* Near Black */
+            --text-color: #f0f0f0;     /* Off-White */
+            --card-bg: #1a1a1a;
+        }
+
+        /* Basic setup for the page */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden; /* Prevents horizontal scroll */
+        }
+
+        /* Main container for the content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* --- Typography --- */
+        h1, h2, .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        h2.section-title {
+            color: var(--primary-color);
+            font-size: clamp(1.8em, 4vw, 2.2em); /* Responsive font size */
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(0, 255, 159, 0.2);
+        }
+
+        .logo {
+            font-size: clamp(2em, 5vw, 2.5em);
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links a {
+            font-weight: 600;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(3em, 10vw, 5.5em); /* Responsive font size */
+            margin: 0;
+            color: var(--text-color);
+            font-weight: 900;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2em, 3vw, 1.5em);
+            color: var(--accent-color);
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* --- Content Sections & Cards --- */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 255, 159, 0.3);
+        }
+
+        .card h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .card-meta {
+            font-style: italic;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(0, 255, 159, 0.2);
+            margin-top: 40px;
+        }
+
+        .contact-links a {
+            margin: 0 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* --- Cyberpunk Glitch Effect --- */
+        .glitch {
+            position: relative;
+            animation: glitch-animation 3s infinite steps(2, end);
+        }
+
+        @keyframes glitch-animation {
+          0% { text-shadow: 2px 2px var(--secondary-color), -2px -2px var(--accent-color); transform: translate(0, 0); }
+          10% { text-shadow: -2px 2px var(--secondary-color), 2px -2px var(--accent-color); transform: translate(-1px, 1px); }
+          20% { text-shadow: 2px -2px var(--secondary-color), -2px 2px var(--accent-color); transform: translate(1px, -1px); }
+          30% { text-shadow: 0 0 transparent, 0 0 transparent; transform: translate(0, 0); } /* brief normal state */
+          100% { text-shadow: 2px 2px var(--secondary-color), -2px -2px var(--accent-color); transform: translate(0, 0); }
+        }
+
+        /* --- Responsive Design for Mobile --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero h1 {
+                line-height: 1.1;
+            }
+
+            .nav-links {
+                gap: 15px;
+                justify-content: center;
+                flex-wrap: wrap; /* Allows links to wrap on small screens */
+            }
+
+            .contact-links a {
+                display: block;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Container for all content -->
+    <div class="container">
+
+        <!-- Navigation Bar at the top -->
+        <nav class="navbar">
+            <div class="logo glitch" data-text="AB">AB</div>
+            <ul class="nav-links">
+                <li><a href="#about">01_ABOUT</a></li>
+                <li><a href="#experience">02_EXPERIENCE</a></li>
+                <li><a href="#education">03_EDUCATION</a></li>
+                <li><a href="#contact">04_CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section with main heading -->
+        <header class="hero">
+            <div class="hero-content">
+                <h1 class="glitch" data-text="Anubrata Bera">Anubrata Bera</h1>
+                <p class="subtitle">// Aspiring HR Enthusiast //</p>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- About Section -->
+            <section id="about" class="content-section">
+                <h2 class="section-title">>> ABOUT_ME</h2>
+                <p>A motivated and passionate HR enthusiast with hands-on experience in community service and a strong desire to build a career in human resources. I am a fast learner and a collaborative team player, excited to apply my skills in fostering positive and productive workplace environments..</p>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="content-section">
+                <h2 class="section-title">>> EXPERIENCE</h2>
+                <div class="card">
+                    <h3>HR intern ( IISPPR )</h3>
+                    <p class="card-meta">6 Months</p>
+                    <p>Organized and participated in local community events. Collaborated with a diverse team to manage logistics and resources, which significantly enhanced my communication, teamwork, and problem-solving abilities.</p>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="content-section">
+                <h2 class="section-title">>> EDUCATION</h2>
+                <div class="card">
+                    <h3>[ IIM BANGALORE ]</h3>
+                    <p class="card-meta">[BBA - DBE ] | [2027]</p>
+                    <p>Currently pursuing my degree with a focus on Entreprenuership and Digital Business. Relevant coursework includes statistics, design thinking, management accounting, spreadsheets etc.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer / Contact Section -->
+        <footer id="contact">
+            <h2 class="section-title">>> CONNECT</h2>
+            <div class="contact-links">
+                <a href="mailto:anubratabera@email.com" target="_blank" rel="noopener noreferrer">EMAIL</a>
+                <!-- UPDATED LINK: Remember to replace this with your own profile URL -->
+                <a href="https://www.linkedin.com/in/beraanubrata" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+                <a href="https://github.com/anubratabera" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            </div>
+        </footer>
+
+    </div> <!-- End Container -->
+
+</body>
+</html>
